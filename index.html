@@ -336,9 +336,12 @@ var dbOk=false,hide=false;
 var L=[];window.dlog=function(m){L.push(String(m).slice(0,220))};
 addEventListener('error',function(e){var t=e.target;dlog(t&&t.src?'load failed: '+t.src.split('?')[0]:'error: '+e.message)},true);
 addEventListener('unhandledrejection',function(e){dlog('rejection: '+(e.reason&&e.reason.message||e.reason))});
-var box;setInterval(function(){var ok=false;try{ok=!!me}catch(x){}if((ok&&dbOk)||hide){if(box)box.remove();box=null;return}
-if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:60%;overflow:auto;z-index:2147483647;background:#000;color:#0f0;font:12px monospace;padding:8px;margin:0;white-space:pre-wrap;direction:ltr;text-align:left';box.onclick=function(){hide=true;box.remove()};document.body.appendChild(box)}
-box.textContent='DIAG v4\nfirebase: '+typeof window.firebase+'\nlogin: '+ok+'\ndatabase: '+dbOk+'\n'+L.join('\n')},6000);
+var box,open=null,shown=false,t0=Date.now();
+addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('button');if(k&&k!==box)dlog('tap '+(k.getAttribute('onclick')||k.id))},true);
+setInterval(function(){if(!document.body)return;var ok=false;try{ok=!!me}catch(x){}
+if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;bottom:0;max-width:100%;max-height:60%;overflow:auto;z-index:2147483647;background:#000;color:#0f0;font:13px monospace;padding:8px;margin:0;white-space:pre-wrap;direction:ltr;text-align:left';box.onclick=function(){open=!shown};document.body.appendChild(box)}
+shown=open===null?(Date.now()-t0>6000&&!(ok&&dbOk)):open;
+box.textContent=shown?'DIAG v5\nfirebase: '+typeof window.firebase+'\nlogin: '+ok+'\ndatabase: '+dbOk+'\n'+L.slice(-14).join('\n'):'v5 - db '+(dbOk?'OK':'NO')},1000);
 var F=window.fetch;
 window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');var n=String(u).split('?')[0],a=/^\/(identity|securetoken)/.test(n);if(a)dlog('-> '+n);return F.call(window,u,o).then(function(r){if(a)dlog(n+' = '+r.status);return r},function(e){if(a)dlog(n+' failed: '+e.message);throw e})};
 var W=window.WebSocket;
