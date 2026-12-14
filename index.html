@@ -341,7 +341,7 @@ addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('b
 setInterval(function(){if(!document.body)return;var ok=false;try{ok=!!me}catch(x){}
 if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;bottom:0;max-width:100%;max-height:60%;overflow:auto;z-index:2147483647;background:#000;color:#0f0;font:11px monospace;padding:8px;margin:0;white-space:pre-wrap;direction:ltr;text-align:left';box.onclick=function(){open=!shown};document.body.appendChild(box)}
 shown=open===null?(Date.now()-t0>6000&&!(ok&&dbOk)):open;
-box.textContent=shown?'DIAG v6\nfirebase: '+typeof window.firebase+'\nlogin: '+ok+'\ndatabase: '+dbOk+'\n'+L.slice(-22).join('\n'):'v6 - db '+(dbOk?'OK':'NO')},1000);
+box.textContent=shown?'DIAG v7\nfirebase: '+typeof window.firebase+'\nlogin: '+ok+'\ndatabase: '+dbOk+'\n'+L.slice(-22).join('\n'):'v7 - db '+(dbOk?'OK':'NO')},1000);
 var F=window.fetch;
 window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');var n=String(u).split('?')[0],a=/^\/(identity|securetoken)/.test(n);if(a)dlog('-> '+n);return F.call(window,u,o).then(function(r){if(a)dlog(n+' = '+r.status);return r},function(e){if(a)dlog(n+' failed: '+e.message);throw e})};
 var W=window.WebSocket;
@@ -349,6 +349,15 @@ window.WebSocket=function(u,p){var x=new URL(u,location.href);dlog('db connectin
 window.WebSocket.prototype=W.prototype;
 Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3});
 window.__dc=1;
+addEventListener('DOMContentLoaded',function(){
+var t=document.createElement('button');t.setAttribute('onclick','window.__inl=1');t.click();
+dlog('inline handlers: '+(window.__inl?'allowed':'BLOCKED, using fallback'));
+if(window.__inl)return;
+['click','input','change','submit'].forEach(function(type){document.addEventListener(type,function(ev){
+for(var el=ev.target;el&&el.getAttribute;el=el.parentElement){var c=el.getAttribute('on'+type);if(!c)continue;
+window.__h={el:el,ev:ev};var sc=document.createElement('script');
+sc.textContent='(function(){var h=window.__h;if((function(event){'+c+'\n}).call(h.el,h.ev)===false)h.ev.preventDefault()})()';
+document.documentElement.appendChild(sc);sc.remove();if(ev.cancelBubble)break}})})});
 var n=2,go=function(){if(--n)return;try{firebase.database.INTERNAL.forceWebSockets()}catch(e){}if(window.gsap)document.documentElement.classList.add('gs');init()};
 addEventListener('DOMContentLoaded',go);
 var srcs=['app','auth','database'].map(function(k){return '/gstatic/firebasejs/10.12.2/firebase-'+k+'-compat.js'}).concat('/cdnjs/ajax/libs/gsap/3.12.5/gsap.min.js');
