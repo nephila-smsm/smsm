@@ -331,10 +331,16 @@ html[data-th=ice] body.ov::before{display:none}
 if(!location.hostname.endsWith('.discordsays.com'))return;
 var q=new URLSearchParams(location.search);
 if(q.get('frame_id'))(window.parent.opener||window.parent).postMessage([0,{v:1,encoding:'json',client_id:location.hostname.split('.')[0],frame_id:q.get('frame_id')}],document.referrer||'*');
+var L=[];window.dlog=function(m){L.push(String(m).slice(0,220))};
+addEventListener('error',function(e){var t=e.target;dlog(t&&t.src?'load failed: '+t.src.split('?')[0]:'error: '+e.message)},true);
+addEventListener('unhandledrejection',function(e){dlog('rejection: '+(e.reason&&e.reason.message||e.reason))});
+var box;setInterval(function(){var ok=false;try{ok=!!me}catch(x){}if(ok){if(box)box.remove();box=null;return}
+if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:60%;overflow:auto;z-index:2147483647;background:#000;color:#0f0;font:12px monospace;padding:8px;margin:0;white-space:pre-wrap;direction:ltr;text-align:left';document.body.appendChild(box)}
+box.textContent='DIAG v2\nfirebase: '+typeof window.firebase+'\n'+L.join('\n')},8000);
 var F=window.fetch;
-window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');return F.call(window,u,o)};
+window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');var n=String(u).split('?')[0],a=/^\/(identity|securetoken)/.test(n);if(a)dlog('-> '+n);return F.call(window,u,o).then(function(r){if(a)dlog(n+' = '+r.status);return r},function(e){if(a)dlog(n+' failed: '+e.message);throw e})};
 var W=window.WebSocket;
-window.WebSocket=function(u,p){var x=new URL(u,location.href);if(x.hostname.endsWith('.firebasedatabase.app')){x.searchParams.set('ns','smsm-c339c-default-rtdb');u='wss://'+location.host+'/firebasedb'+x.pathname+x.search}return p?new W(u,p):new W(u)};
+window.WebSocket=function(u,p){var x=new URL(u,location.href);if(x.hostname.endsWith('.firebasedatabase.app')){x.searchParams.set('ns','smsm-c339c-default-rtdb');u='wss://'+location.host+'/firebasedb'+x.pathname+x.search}var w=p?new W(u,p):new W(u);if(w.addEventListener){w.addEventListener('open',function(){dlog('db socket open')});w.addEventListener('close',function(e){dlog('db socket closed '+e.code)})}return w};
 window.WebSocket.prototype=W.prototype;
 Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3});
 ['app','auth','database'].forEach(function(n){document.write('<script src="/gstatic/firebasejs/10.12.2/firebase-'+n+'-compat.js"><\/script>')});
@@ -736,7 +742,7 @@ function thR(){const n={ar:['\u0643\u0644\u0627\u0633\u064a\u0643\u064a','\u062c
 function thTog(){thR();$('#thp').classList.toggle('open')}
 function thSet(t){TH=t;try{localStorage.setItem('smsmTh',t)}catch(e){}applyTh();thR();$('#thp').classList.remove('open');if(code&&S&&S.ph=='over')render()}
 applyTh();
-function init(){render();if(!ok0)return;firebase.initializeApp(FBC);srvT();firebase.auth().signInAnonymously().then(u=>{me=u.user.uid;sweep();const r=ls('smsmR');if(r)listen(r);else render()}).catch(e=>{V.err=e.message;render()})}
+function init(){render();if(!ok0)return;firebase.initializeApp(FBC);srvT();firebase.auth().signInAnonymously().then(u=>{me=u.user.uid;sweep();const r=ls('smsmR');if(r)listen(r);else render()}).catch(e=>{window.dlog&&dlog('auth: '+e.code+' '+e.message);V.err=e.message;render()})}
 init();
 </script>
 </body>
