@@ -341,7 +341,7 @@ addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('b
 setInterval(function(){if(!document.body)return;var ok=false;try{ok=!!me}catch(x){}
 if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;bottom:0;max-width:100%;max-height:60%;overflow:auto;z-index:2147483647;background:#000;color:#0f0;font:11px monospace;padding:8px;margin:0;white-space:pre-wrap;direction:ltr;text-align:left';box.onclick=function(){open=!shown};document.body.appendChild(box)}
 shown=open===null?(Date.now()-t0>6000&&!(ok&&dbOk)):open;
-box.textContent=shown?'DIAG v7\nfirebase: '+typeof window.firebase+'\nlogin: '+ok+'\ndatabase: '+dbOk+'\n'+L.slice(-22).join('\n'):'v7 - db '+(dbOk?'OK':'NO')},1000);
+box.textContent=shown?'DIAG v8\nfirebase: '+typeof window.firebase+'\nlogin: '+ok+'\ndatabase: '+dbOk+'\n'+L.slice(-22).join('\n'):'v8 - db '+(dbOk?'OK':'NO')},1000);
 var F=window.fetch;
 window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');var n=String(u).split('?')[0],a=/^\/(identity|securetoken)/.test(n);if(a)dlog('-> '+n);return F.call(window,u,o).then(function(r){if(a)dlog(n+' = '+r.status);return r},function(e){if(a)dlog(n+' failed: '+e.message);throw e})};
 var W=window.WebSocket;
@@ -353,11 +353,20 @@ addEventListener('DOMContentLoaded',function(){
 var t=document.createElement('button');t.setAttribute('onclick','window.__inl=1');t.click();
 dlog('inline handlers: '+(window.__inl?'allowed':'BLOCKED, using fallback'));
 if(window.__inl)return;
+var F=Object.assign(Object.create(null),{$:()=>$,AU:()=>AU,C:()=>C,CLR:()=>CLR,CM:()=>CM,FBC:()=>FBC,FL:()=>FL,HT:()=>HT,ICE:()=>ICE,L:()=>L,NM:()=>NM,P:()=>P,RTTL:()=>RTTL,S:()=>S,SPAN:()=>SPAN,SX:()=>SX,SXA:()=>SXA,SXAL:()=>SXAL,SXG:()=>SXG,SXL:()=>SXL,SXLEG:()=>SXLEG,SXMIN:()=>SXMIN,T:()=>T,TH:()=>TH,TR:()=>TR,W:()=>W,WB:()=>WB,X6:()=>X6,_rw:()=>_rw,a:()=>a,absB:()=>absB,absT:()=>absT,act:()=>act,addBot:()=>addBot,admit:()=>admit,again:()=>again,al:()=>al,applyTh:()=>applyTh,askC:()=>askC,atEnd:()=>atEnd,b:()=>b,bCan:()=>bCan,bJack:()=>bJack,bMt:()=>bMt,bT:()=>bT,bThrow:()=>bThrow,back:()=>back,bd:()=>bd,bn:()=>bn,boss:()=>boss,botMove:()=>botMove,botTick:()=>botTick,btn:()=>btn,c:()=>c,call:()=>call,card:()=>card,cf:()=>cf,chatDel:()=>chatDel,chatOff:()=>chatOff,chatOn:()=>chatOn,chatR:()=>chatR,chatSend:()=>chatSend,chatTog:()=>chatTog,create:()=>create,cw:()=>cw,d:()=>d,dHand:()=>dHand,dStop:()=>dStop,dSync:()=>dSync,deal:()=>deal,dealFx:()=>dealFx,draw:()=>draw,drop:()=>drop,dry:()=>dry,e:()=>e,end:()=>end,endIce:()=>endIce,endS:()=>endS,endT:()=>endT,esc:()=>esc,est:()=>est,f:()=>f,face:()=>face,fin:()=>fin,flagsH:()=>flagsH,g:()=>g,h:()=>h,hand:()=>hand,hk:()=>hk,hn:()=>hn,hx:()=>hx,i:()=>i,ic:()=>ic,id:()=>id,idx:()=>idx,init:()=>init,isHost:()=>isHost,j:()=>j,jm:()=>jm,join:()=>join,joinS:()=>joinS,jt:()=>jt,k:()=>k,key:()=>key,kickA:()=>kickA,kn:()=>kn,known:()=>known,l:()=>l,land:()=>land,lbCopy:()=>lbCopy,lbShare:()=>lbShare,leave:()=>leave,left:()=>left,lgo:()=>lgo,listen:()=>listen,lobby:()=>lobby,ls:()=>ls,m:()=>m,mi:()=>mi,mine:()=>mine,mk:()=>mk,more:()=>more,mute:()=>mute,muteTog:()=>muteTog,muteUI:()=>muteUI,n:()=>n,nm:()=>nm,nocard:()=>nocard,now:()=>now,nowS:()=>nowS,nr:()=>nr,nrm:()=>nrm,nw:()=>nw,o:()=>o,odc:()=>odc,ofin:()=>ofin,ojm:()=>ojm,ok:()=>ok,ok0:()=>ok0,old:()=>old,onl:()=>onl,opop:()=>opop,oq:()=>oq,oseat:()=>oseat,overIce:()=>overIce,overS:()=>overS,overS0:()=>overS0,own:()=>own,oxp:()=>oxp,p:()=>p,peek:()=>peek,ph:()=>ph,piles:()=>piles,pk:()=>pk,play:()=>play,prR:()=>prR,presOff:()=>presOff,presOn:()=>presOn,presSet:()=>presSet,pw:()=>pw,q:()=>q,qp:()=>qp,qpw:()=>qpw,qres:()=>qres,qs:()=>qs,qthrow:()=>qthrow,quit:()=>quit,r:()=>r,rEnd:()=>rEnd,rdy:()=>rdy,red:()=>red,render:()=>render,s:()=>s,sOff:()=>sOff,seatB:()=>seatB,seatPos:()=>seatPos,setLang:()=>setLang,sfxSync:()=>sfxSync,showHelp:()=>showHelp,shuf:()=>shuf,skipA:()=>skipA,sm:()=>sm,smsmSnd:()=>smsmSnd,snd:()=>snd,srvT:()=>srvT,stale:()=>stale,star:()=>star,start:()=>start,step:()=>step,stp:()=>stp,sv:()=>sv,sw:()=>sw,sweep:()=>sweep,sxBuild:()=>sxBuild,sxLevels:()=>sxLevels,sxPanel:()=>sxPanel,sxResume:()=>sxResume,sxSet:()=>sxSet,sxUnlock:()=>sxUnlock,t:()=>t,take:()=>take,tbl:()=>tbl,th:()=>th,thR:()=>thR,thSet:()=>thSet,thTog:()=>thTog,top:()=>top,toss:()=>toss,tp:()=>tp,tr:()=>tr,twp:()=>twp,txt:()=>txt,u:()=>u,unk:()=>unk,v:()=>v,val:()=>val,w:()=>w,why:()=>why,wm:()=>wm,worst:()=>worst,x:()=>x});
+function arg(x,el){x=x.trim();if(x==='this')return el;if(x==='this.value/100')return el.value/100;if(x[0]==="'")return x.slice(1,-1);return Number(x)}
+function run(code,el,ev){code.split(';').forEach(function(c){c=c.trim();if(!c)return;var m;
+if(c==='return false')return ev.preventDefault();
+if(c==='if(event.target==this)hx()'){if(ev.target===el)hx();return}
+if(c==='lgo=!lgo'){lgo=!lgo;return}
+if(c==="$('#lgs').innerHTML=flagsH()"){$('#lgs').innerHTML=flagsH();return}
+if(c==='V.sub=null'){V.sub=null;return}
+if(m=c.match(/^V\.(shown|jq)=(-?\d+|'[^']*')$/)){V[m[1]]=arg(m[2]);return}
+if((m=c.match(/^([A-Za-z_$][\w$]*)\((.*)\)$/))&&F[m[1]])return F[m[1]]().apply(null,m[2].trim()?m[2].split(',').map(function(x){return arg(x,el)}):[]);
+dlog('unknown command: '+c)})}
 ['click','input','change','submit'].forEach(function(type){document.addEventListener(type,function(ev){
 for(var el=ev.target;el&&el.getAttribute;el=el.parentElement){var c=el.getAttribute('on'+type);if(!c)continue;
-window.__h={el:el,ev:ev};var sc=document.createElement('script');
-sc.textContent='(function(){var h=window.__h;if((function(event){'+c+'\n}).call(h.el,h.ev)===false)h.ev.preventDefault()})()';
-document.documentElement.appendChild(sc);sc.remove();if(ev.cancelBubble)break}})})});
+try{run(c,el,ev)}catch(e){dlog('button error: '+e.message)}if(ev.cancelBubble)break}})})});
 var n=2,go=function(){if(--n)return;try{firebase.database.INTERNAL.forceWebSockets()}catch(e){}if(window.gsap)document.documentElement.classList.add('gs');init()};
 addEventListener('DOMContentLoaded',go);
 var srcs=['app','auth','database'].map(function(k){return '/gstatic/firebasejs/10.12.2/firebase-'+k+'-compat.js'}).concat('/cdnjs/ajax/libs/gsap/3.12.5/gsap.min.js');
