@@ -336,16 +336,18 @@ addEventListener('error',function(e){var t=e.target;dlog(t&&t.src?'load failed: 
 addEventListener('unhandledrejection',function(e){dlog('rejection: '+(e.reason&&e.reason.message||e.reason))});
 var box;setInterval(function(){var ok=false;try{ok=!!me}catch(x){}if(ok){if(box)box.remove();box=null;return}
 if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:60%;overflow:auto;z-index:2147483647;background:#000;color:#0f0;font:12px monospace;padding:8px;margin:0;white-space:pre-wrap;direction:ltr;text-align:left';document.body.appendChild(box)}
-box.textContent='DIAG v2\nfirebase: '+typeof window.firebase+'\n'+L.join('\n')},8000);
+box.textContent='DIAG v3\nfirebase: '+typeof window.firebase+'\n'+L.join('\n')},8000);
 var F=window.fetch;
 window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');var n=String(u).split('?')[0],a=/^\/(identity|securetoken)/.test(n);if(a)dlog('-> '+n);return F.call(window,u,o).then(function(r){if(a)dlog(n+' = '+r.status);return r},function(e){if(a)dlog(n+' failed: '+e.message);throw e})};
 var W=window.WebSocket;
 window.WebSocket=function(u,p){var x=new URL(u,location.href);if(x.hostname.endsWith('.firebasedatabase.app')){x.searchParams.set('ns','smsm-c339c-default-rtdb');u='wss://'+location.host+'/firebasedb'+x.pathname+x.search}var w=p?new W(u,p):new W(u);if(w.addEventListener){w.addEventListener('open',function(){dlog('db socket open')});w.addEventListener('close',function(e){dlog('db socket closed '+e.code)})}return w};
 window.WebSocket.prototype=W.prototype;
 Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3});
-['app','auth','database'].forEach(function(n){document.write('<script src="/gstatic/firebasejs/10.12.2/firebase-'+n+'-compat.js"><\/script>')});
-document.write('<script src="/cdnjs/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>');
-document.write('<script>try{firebase.database.INTERNAL.forceWebSockets()}catch(e){}<\/script>');
+window.__dc=1;
+var n=2,go=function(){if(--n)return;try{firebase.database.INTERNAL.forceWebSockets()}catch(e){}if(window.gsap)document.documentElement.classList.add('gs');init()};
+addEventListener('DOMContentLoaded',go);
+var srcs=['app','auth','database'].map(function(k){return '/gstatic/firebasejs/10.12.2/firebase-'+k+'-compat.js'}).concat('/cdnjs/ajax/libs/gsap/3.12.5/gsap.min.js');
+srcs.forEach(function(u,i){var el=document.createElement('script');el.src=u;el.async=false;if(i===srcs.length-1)el.onload=el.onerror=go;document.head.appendChild(el)});
 })();
 </script>
 <style>#qtoast{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.85);max-width:86vw;padding:.7em 1.3em;border-radius:999px;background:#2a0507ee;border:2px solid #f2b83a;color:#fff3d6;font:800 clamp(14px,4.5vh,20px)/1.4 Cairo,system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px #000;box-shadow:0 6px 22px #000a;opacity:0;pointer-events:none;z-index:50;transition:opacity .18s,transform .18s}#qtoast.sh{opacity:1;transform:translate(-50%,-50%) scale(1)}#qtoast.ok{border-color:#7be07b}#qtoast.no{border-color:#ff6b6b}</style>
@@ -743,7 +745,7 @@ function thTog(){thR();$('#thp').classList.toggle('open')}
 function thSet(t){TH=t;try{localStorage.setItem('smsmTh',t)}catch(e){}applyTh();thR();$('#thp').classList.remove('open');if(code&&S&&S.ph=='over')render()}
 applyTh();
 function init(){render();if(!ok0)return;firebase.initializeApp(FBC);srvT();firebase.auth().signInAnonymously().then(u=>{me=u.user.uid;sweep();const r=ls('smsmR');if(r)listen(r);else render()}).catch(e=>{window.dlog&&dlog('auth: '+e.code+' '+e.message);V.err=e.message;render()})}
-init();
+if(!window.__dc)init();
 </script>
 </body>
 </html>
