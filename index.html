@@ -325,6 +325,23 @@ html[data-th=ice] body.ov::before{display:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* Discord Activity: only active on *.discordsays.com */
+(function(){
+if(!location.hostname.endsWith('.discordsays.com'))return;
+var q=new URLSearchParams(location.search);
+if(q.get('frame_id'))(window.parent.opener||window.parent).postMessage([0,{v:1,encoding:'json',client_id:location.hostname.split('.')[0],frame_id:q.get('frame_id')}],document.referrer||'*');
+var F=window.fetch;
+window.fetch=function(u,o){if(typeof u==='string')u=u.replace('https://identitytoolkit.googleapis.com','/identity').replace('https://securetoken.googleapis.com','/securetoken');return F.call(window,u,o)};
+var W=window.WebSocket;
+window.WebSocket=function(u,p){var x=new URL(u,location.href);if(x.hostname.endsWith('.firebasedatabase.app')){x.searchParams.set('ns','smsm-c339c-default-rtdb');u='wss://'+location.host+'/firebasedb'+x.pathname+x.search}return p?new W(u,p):new W(u)};
+window.WebSocket.prototype=W.prototype;
+Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3});
+['app','auth','database'].forEach(function(n){document.write('<script src="/gstatic/firebasejs/10.12.2/firebase-'+n+'-compat.js"><\/script>')});
+document.write('<script src="/cdnjs/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>');
+document.write('<script>try{firebase.database.INTERNAL.forceWebSockets()}catch(e){}<\/script>');
+})();
+</script>
 <style>#qtoast{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.85);max-width:86vw;padding:.7em 1.3em;border-radius:999px;background:#2a0507ee;border:2px solid #f2b83a;color:#fff3d6;font:800 clamp(14px,4.5vh,20px)/1.4 Cairo,system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px #000;box-shadow:0 6px 22px #000a;opacity:0;pointer-events:none;z-index:50;transition:opacity .18s,transform .18s}#qtoast.sh{opacity:1;transform:translate(-50%,-50%) scale(1)}#qtoast.ok{border-color:#7be07b}#qtoast.no{border-color:#ff6b6b}</style>
 <style>
 /* language menu: fixed colours (the home screen sets --fg to cream, which made the names unreadable on the white menu in light mode) */
